@@ -1,0 +1,113 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import Gallery from '../components/Gallery.astro';
+import CtaBand from '../components/CtaBand.astro';
+import home from '../data/home.json';
+import settings from '../data/settings.json';
+import gallery from '../data/gallery.json';
+
+const services = (await getCollection('services')).sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+const paragraphs = home.aboutText.split(/\n\s*\n/);
+const tel = 'tel:' + settings.phone.replace(/[^+\d]/g, '');
+---
+<Layout>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">{home.heroEyebrow}</span>
+        <h1>{home.heroTitle}</h1>
+        <p class="lead">{home.heroText}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/kontakt/">Zakažite pregled <Icon name="arrow" size={18} /></a>
+          <a class="btn btn-outline" href={tel}><Icon name="phone" size={18} /> {settings.phone}</a>
+        </div>
+        <ul class="hero-hours">
+          {settings.hours.map((h) => (
+            <li><Icon name="clock" size={18} /> <span>{h.days}:</span> <strong>{h.time}</strong></li>
+          ))}
+        </ul>
+      </div>
+      <div class="hero-media">
+        <img src={home.heroImage} alt="Ordinacija DentalCare Jagodina" fetchpriority="high" />
+        {home.heroBadge && (
+          <div class="hero-badge">
+            <span class="badge-icon"><Icon name="star" size={20} /></span>
+            {home.heroBadge}
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-wrap">
+    <div class="container stats">
+      {home.stats.map((s) => (
+        <div class="stat"><strong>{s.value}</strong><span>{s.label}</span></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Usluge</span>
+        <h2>{home.servicesTitle}</h2>
+        <p class="lead">{home.servicesText}</p>
+      </div>
+      <div class="grid-cards">
+        {services.map((s) => <ServiceCard service={s} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="container split">
+      <img class="split-img" src={home.aboutImage} alt="Unutrašnjost ordinacije" loading="lazy" />
+      <div>
+        <span class="eyebrow">O nama</span>
+        <h2>{home.aboutTitle}</h2>
+        {paragraphs.map((p) => <p class="muted">{p}</p>)}
+        <ul class="checklist">
+          {home.aboutPoints.map((p) => <li><span><Icon name="check" size={16} /></span>{p}</li>)}
+        </ul>
+        <a class="btn btn-primary" href="/o-nama/">Upoznajte tim <Icon name="arrow" size={18} /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head row">
+        <div>
+          <span class="eyebrow">Galerija</span>
+          <h2>{gallery.intro}</h2>
+        </div>
+        <a class="btn btn-outline" href="/galerija/">Cela galerija <Icon name="arrow" size={18} /></a>
+      </div>
+      <Gallery images={gallery.images.slice(0, 6)} />
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Utisci</span>
+        <h2>{home.testimonialsTitle}</h2>
+      </div>
+      <div class="grid-cards">
+        {home.testimonials.map((t) => (
+          <figure class="quote">
+            <div class="stars">{[1, 2, 3, 4, 5].map(() => <Icon name="star" size={18} />)}</div>
+            <blockquote>„{t.text}“</blockquote>
+            <figcaption>{t.name}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>

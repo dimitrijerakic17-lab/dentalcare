@@ -1,0 +1,18 @@
+{
+  "name": "DentalCare",
+  "tagline": "Stomatološka ordinacija Jagodina",
+  "description": "DentalCare – moderna stomatološka ordinacija u Jagodini. Preventiva, estetska stomatologija, implanti, protetika, ortodoncija i dečja stomatologija.",
+  "phone": "+381 35 123 456",
+  "mobile": "+381 64 123 4567",
+  "email": "info@dentalcare-jagodina.rs",
+  "address": "Kneza Miloša 10",
+  "city": "35000 Jagodina",
+  "mapQuery": "Kneza Miloša 10, Jagodina",
+  "hours": [
+    { "days": "Ponedeljak – Petak", "time": "09:00 – 20:00" },
+    { "days": "Subota", "time": "09:00 – 14:00" },
+    { "days": "Nedelja", "time": "Zatvoreno" }
+  ],
+  "instagram": "https://instagram.com/",
+  "facebook": "https://facebook.com/"
+}

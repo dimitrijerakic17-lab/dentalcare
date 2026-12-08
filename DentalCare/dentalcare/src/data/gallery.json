@@ -1,0 +1,14 @@
+{
+  "title": "Galerija",
+  "intro": "Pogledajte našu ordinaciju i opremu.",
+  "images": [
+    { "image": "/uploads/galerija-1.svg", "caption": "Čekaonica" },
+    { "image": "/uploads/galerija-2.svg", "caption": "Ordinacija" },
+    { "image": "/uploads/galerija-3.svg", "caption": "Stomatološka stolica" },
+    { "image": "/uploads/galerija-4.svg", "caption": "Recepcija" },
+    { "image": "/uploads/galerija-5.svg", "caption": "Savremena oprema" },
+    { "image": "/uploads/galerija-6.svg", "caption": "Osmeh pacijenta" },
+    { "image": "/uploads/galerija-7.svg", "caption": "Sterilizacija" },
+    { "image": "/uploads/galerija-8.svg", "caption": "Ulaz u ordinaciju" }
+  ]
+}

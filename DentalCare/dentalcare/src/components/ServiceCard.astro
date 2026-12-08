@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+
+interface Props {
+  service: CollectionEntry<'services'>;
+}
+const { service } = Astro.props;
+const { title, short, icon, price } = service.data;
+---
+<a class="card" href={`/usluge/${service.id}/`}>
+  <span class="icon"><Icon name={icon ?? 'zub'} size={28} /></span>
+  <h3>{title}</h3>
+  <p>{short}</p>
+  {price && <p class="price">{price}</p>}
+  <span class="more">Saznajte više <Icon name="arrow" size={16} /></span>
+</a>

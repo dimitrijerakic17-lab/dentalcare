@@ -1,0 +1,154 @@
+# Decap CMS – podešavanje
+# 1) Zamenite VAS-GITHUB-NALOG svojim GitHub korisničkim imenom (ili organizacijom).
+# 2) Prijava ide preko GitHub-a, a Netlify služi kao OAuth posrednik (vidi README.md).
+backend:
+  name: github
+  repo: VAS-GITHUB-NALOG/dentalcare-jagodina
+  branch: main
+  commit_messages:
+    create: 'CMS: dodato {{collection}} „{{slug}}“'
+    update: 'CMS: izmenjeno {{collection}} „{{slug}}“'
+    delete: 'CMS: obrisano {{collection}} „{{slug}}“'
+    uploadMedia: 'CMS: otpremljena slika „{{path}}“'
+    deleteMedia: 'CMS: obrisana slika „{{path}}“'
+
+# Za lokalni rad: `npm run dev` + `npm run cms` pa otvorite http://localhost:4321/admin/
+local_backend: true
+
+site_url: https://dentalcare-jagodina.netlify.app
+display_url: https://dentalcare-jagodina.netlify.app
+logo_url: /favicon.svg
+
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: stranice
+    label: Stranice i podešavanja
+    editor: { preview: false }
+    files:
+      - name: settings
+        label: Osnovni podaci (kontakt, radno vreme)
+        file: src/data/settings.json
+        fields:
+          - { name: name, label: Naziv ordinacije, widget: string }
+          - { name: tagline, label: Podnaslov, widget: string }
+          - { name: description, label: Opis za Google (SEO), widget: text }
+          - { name: phone, label: Telefon, widget: string }
+          - { name: mobile, label: Mobilni telefon, widget: string, required: false }
+          - { name: email, label: E-mail, widget: string }
+          - { name: address, label: Ulica i broj, widget: string }
+          - { name: city, label: Poštanski broj i grad, widget: string }
+          - { name: mapQuery, label: Adresa za mapu (kako se traži na Google mapama), widget: string }
+          - name: hours
+            label: Radno vreme
+            widget: list
+            fields:
+              - { name: days, label: Dani, widget: string }
+              - { name: time, label: Vreme, widget: string }
+          - { name: instagram, label: Instagram link, widget: string, required: false }
+          - { name: facebook, label: Facebook link, widget: string, required: false }
+
+      - name: home
+        label: Početna strana
+        file: src/data/home.json
+        fields:
+          - { name: heroEyebrow, label: Mali natpis iznad naslova, widget: string }
+          - { name: heroTitle, label: Glavni naslov, widget: string }
+          - { name: heroText, label: Tekst ispod naslova, widget: text }
+          - { name: heroImage, label: Glavna slika, widget: image }
+          - { name: heroBadge, label: Oznaka na slici, widget: string, required: false }
+          - name: stats
+            label: Brojke
+            widget: list
+            fields:
+              - { name: value, label: Vrednost, widget: string }
+              - { name: label, label: Opis, widget: string }
+          - { name: servicesTitle, label: Usluge – naslov, widget: string }
+          - { name: servicesText, label: Usluge – tekst, widget: text }
+          - { name: aboutTitle, label: O nama – naslov, widget: string }
+          - { name: aboutText, label: O nama – tekst (prazan red = novi pasus), widget: text }
+          - { name: aboutImage, label: O nama – slika, widget: image }
+          - { name: aboutPoints, label: O nama – prednosti, widget: list, field: { name: point, label: Prednost, widget: string } }
+          - { name: testimonialsTitle, label: Utisci – naslov, widget: string }
+          - name: testimonials
+            label: Utisci pacijenata
+            widget: list
+            fields:
+              - { name: name, label: Ime, widget: string }
+              - { name: text, label: Utisak, widget: text }
+          - { name: ctaTitle, label: Poziv na akciju – naslov, widget: string }
+          - { name: ctaText, label: Poziv na akciju – tekst, widget: text }
+
+      - name: about
+        label: Stranica „O nama“
+        file: src/data/about.json
+        fields:
+          - { name: title, label: Naslov, widget: string }
+          - { name: intro, label: Uvod, widget: string }
+          - { name: text, label: Tekst (prazan red = novi pasus), widget: text }
+          - { name: image, label: Slika, widget: image }
+          - { name: teamTitle, label: Naslov sekcije tima, widget: string }
+
+  - name: galerija
+    label: Galerija
+    editor: { preview: false }
+    files:
+      - name: gallery
+        label: Galerija slika
+        file: src/data/gallery.json
+        fields:
+          - { name: title, label: Naslov stranice, widget: string }
+          - { name: intro, label: Uvod, widget: string }
+          - name: images
+            label: Slike
+            label_singular: sliku
+            widget: list
+            summary: '{{fields.caption}}'
+            fields:
+              - { name: image, label: Slika, widget: image }
+              - { name: caption, label: Opis, widget: string, required: false }
+
+  - name: usluge
+    label: Usluge
+    label_singular: uslugu
+    folder: src/content/services
+    create: true
+    slug: '{{slug}}'
+    sortable_fields: [order, title]
+    summary: '{{order}}. {{title}}'
+    fields:
+      - { name: title, label: Naziv usluge, widget: string }
+      - { name: short, label: Kratak opis (kartica), widget: text }
+      - name: icon
+        label: Ikonica
+        widget: select
+        default: zub
+        options:
+          - { label: Zub, value: zub }
+          - { label: Pregled (lupa), value: pregled }
+          - { label: Izbeljivanje (zvezdice), value: beljenje }
+          - { label: Implant, value: implant }
+          - { label: Krunica / proteza, value: proteza }
+          - { label: Ortodoncija (bravice), value: ortodoncija }
+          - { label: Deca (osmeh), value: dete }
+          - { label: Hirurgija (štit), value: hirurgija }
+      - { name: image, label: Slika (nije obavezno), widget: image, required: false }
+      - { name: price, label: Cena (npr. „od 3.000 RSD“), widget: string, required: false }
+      - { name: order, label: Redosled, widget: number, value_type: int, default: 10 }
+      - { name: body, label: Detaljan opis, widget: markdown }
+
+  - name: tim
+    label: Tim
+    label_singular: člana tima
+    folder: src/content/team
+    create: true
+    slug: '{{slug}}'
+    identifier_field: name
+    summary: '{{order}}. {{name}}'
+    fields:
+      - { name: name, label: Ime i prezime, widget: string }
+      - { name: role, label: Zvanje / uloga, widget: string }
+      - { name: photo, label: Fotografija, widget: image, required: false }
+      - { name: bio, label: Kratka biografija, widget: text, required: false }
+      - { name: order, label: Redosled, widget: number, value_type: int, default: 10 }

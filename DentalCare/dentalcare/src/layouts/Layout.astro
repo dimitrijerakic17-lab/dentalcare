@@ -1,0 +1,132 @@
+---
+import '../styles/global.css';
+import settings from '../data/settings.json';
+import Icon from '../components/Icon.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description } = Astro.props;
+const fullTitle = title ? `${title} | ${settings.name} Jagodina` : `${settings.name} – ${settings.tagline}`;
+const desc = description ?? settings.description;
+const path = Astro.url.pathname;
+
+const links = [
+  { href: '/', label: 'Početna' },
+  { href: '/usluge/', label: 'Usluge' },
+  { href: '/o-nama/', label: 'O nama' },
+  { href: '/galerija/', label: 'Galerija' },
+  { href: '/kontakt/', label: 'Kontakt' },
+];
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const tel = (n: string) => 'tel:' + n.replace(/[^+\d]/g, '');
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Dentist',
+  name: settings.name,
+  description: settings.description,
+  telephone: settings.phone,
+  email: settings.email,
+  url: Astro.site?.toString(),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: settings.address,
+    addressLocality: 'Jagodina',
+    postalCode: '35000',
+    addressCountry: 'RS',
+  },
+};
+---
+<!doctype html>
+<html lang="sr-Latn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav">
+        <a href="/" class="logo" aria-label={`${settings.name} – početna`}>
+          <span class="logo-mark"><Icon name="zub" size={22} /></span>
+          <span>Dental<b>Care</b></span>
+        </a>
+        <ul class="nav-links" id="nav-links">
+          {links.map((l) => (
+            <li><a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a></li>
+          ))}
+        </ul>
+        <a class="btn btn-primary nav-cta" href={tel(settings.phone)}>
+          <Icon name="phone" size={18} /> {settings.phone}
+        </a>
+        <button class="nav-toggle" aria-label="Meni" aria-expanded="false" aria-controls="nav-links">
+          <Icon name="menu" />
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a href="/" class="logo logo-light">
+            <span class="logo-mark"><Icon name="zub" size={22} /></span>
+            <span>Dental<b>Care</b></span>
+          </a>
+          <p class="footer-text">{settings.tagline}. {settings.address}, {settings.city}.</p>
+          <div class="socials">
+            {settings.instagram && <a href={settings.instagram} aria-label="Instagram" target="_blank" rel="noopener"><Icon name="instagram" size={20} /></a>}
+            {settings.facebook && <a href={settings.facebook} aria-label="Facebook" target="_blank" rel="noopener"><Icon name="facebook" size={20} /></a>}
+          </div>
+        </div>
+        <div>
+          <h4>Stranice</h4>
+          <ul>{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </div>
+        <div>
+          <h4>Kontakt</h4>
+          <ul>
+            <li><a href={tel(settings.phone)}>{settings.phone}</a></li>
+            {settings.mobile && <li><a href={tel(settings.mobile)}>{settings.mobile}</a></li>}
+            <li><a href={`mailto:${settings.email}`}>{settings.email}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Radno vreme</h4>
+          <ul>
+            {settings.hours.map((h) => <li><span>{h.days}</span><br /><strong>{h.time}</strong></li>)}
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        © {new Date().getFullYear()} {settings.name} Jagodina. Sva prava zadržana.
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.querySelector<HTMLButtonElement>('.nav-toggle');
+      const list = document.getElementById('nav-links');
+      btn?.addEventListener('click', () => {
+        const open = list?.classList.toggle('open') ?? false;
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    </script>
+  </body>
+</html>

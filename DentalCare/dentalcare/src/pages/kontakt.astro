@@ -1,0 +1,61 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import settings from '../data/settings.json';
+
+const tel = (n: string) => 'tel:' + n.replace(/[^+\d]/g, '');
+const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(settings.mapQuery)}&output=embed`;
+---
+<Layout title="Kontakt" description={`Zakažite pregled u ordinaciji ${settings.name}, ${settings.address}, Jagodina.`}>
+  <PageHero title="Kontakt" intro="Pozovite nas ili pošaljite poruku – javićemo vam se sa prvim slobodnim terminom." />
+
+  <section class="section">
+    <div class="container contact-grid">
+      <div>
+        <ul class="info-list">
+          <li>
+            <span class="icon"><Icon name="pin" /></span>
+            <div><small>Adresa</small><strong>{settings.address}</strong><span>{settings.city}</span></div>
+          </li>
+          <li>
+            <span class="icon"><Icon name="phone" /></span>
+            <div>
+              <small>Telefon</small>
+              <a href={tel(settings.phone)}>{settings.phone}</a>
+              {settings.mobile && <a href={tel(settings.mobile)}>{settings.mobile}</a>}
+            </div>
+          </li>
+          <li>
+            <span class="icon"><Icon name="mail" /></span>
+            <div><small>E-mail</small><a href={`mailto:${settings.email}`}>{settings.email}</a></div>
+          </li>
+          <li>
+            <span class="icon"><Icon name="clock" /></span>
+            <div>
+              <small>Radno vreme</small>
+              {settings.hours.map((h) => <span>{h.days}: <strong>{h.time}</strong></span>)}
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <form class="form" name="kontakt" method="POST" action="/hvala/" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="kontakt" />
+        <p class="hidden"><label>Ne popunjavati: <input name="bot-field" /></label></p>
+        <h2>Zakažite termin</h2>
+        <div class="field-row">
+          <label>Ime i prezime<input name="ime" required autocomplete="name" /></label>
+          <label>Telefon<input name="telefon" type="tel" required autocomplete="tel" /></label>
+        </div>
+        <label>E-mail <span class="opt">(nije obavezno)</span><input name="email" type="email" autocomplete="email" /></label>
+        <label>Poruka<textarea name="poruka" rows="5" placeholder="Npr. želim pregled, najbolje popodne…"></textarea></label>
+        <button class="btn btn-primary" type="submit">Pošaljite poruku <Icon name="arrow" size={18} /></button>
+      </form>
+    </div>
+  </section>
+
+  <section class="map">
+    <iframe src={mapSrc} title="Mapa – lokacija ordinacije" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </section>
+</Layout>

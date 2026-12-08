@@ -1,0 +1,20 @@
+---
+import home from '../data/home.json';
+import settings from '../data/settings.json';
+import Icon from './Icon.astro';
+const tel = 'tel:' + settings.phone.replace(/[^+\d]/g, '');
+---
+<section class="section">
+  <div class="container">
+    <div class="cta">
+      <div>
+        <h2>{home.ctaTitle}</h2>
+        <p>{home.ctaText}</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-white" href={tel}><Icon name="phone" size={18} /> {settings.phone}</a>
+        <a class="btn btn-ghost" href="/kontakt/">Pošaljite poruku</a>
+      </div>
+    </div>
+  </div>
+</section>

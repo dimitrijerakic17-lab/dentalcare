@@ -1,0 +1,48 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import settings from '../../data/settings.json';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  return services.map((service) => ({ params: { slug: service.id }, props: { service } }));
+}
+
+const { service } = Astro.props;
+const { Content } = await render(service);
+const others = (await getCollection('services'))
+  .filter((s) => s.id !== service.id)
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+const tel = 'tel:' + settings.phone.replace(/[^+\d]/g, '');
+---
+<Layout title={service.data.title} description={service.data.short}>
+  <PageHero title={service.data.title} intro={service.data.short} crumb={{ href: '/usluge/', label: 'Usluge' }} />
+  <section class="section">
+    <div class="container detail-grid">
+      <article class="prose">
+        {service.data.image && <img class="detail-img" src={service.data.image} alt={service.data.title} />}
+        <Content />
+      </article>
+      <aside class="side">
+        <div class="side-box">
+          <span class="icon"><Icon name={service.data.icon ?? 'zub'} size={28} /></span>
+          <h3>{service.data.title}</h3>
+          {service.data.price && <p class="price">{service.data.price}</p>}
+          <p class="muted">Zakažite konsultaciju i dobićete plan terapije sa cenom.</p>
+          <a class="btn btn-primary full" href="/kontakt/">Zakažite termin</a>
+          <a class="btn btn-outline full" href={tel}><Icon name="phone" size={18} /> {settings.phone}</a>
+        </div>
+        <div class="side-box">
+          <h3>Ostale usluge</h3>
+          <ul class="side-links">
+            {others.map((s) => <li><a href={`/usluge/${s.id}/`}>{s.data.title}<Icon name="arrow" size={16} /></a></li>)}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <CtaBand />
+</Layout>

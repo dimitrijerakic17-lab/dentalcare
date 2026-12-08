@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import about from '../data/about.json';
+import home from '../data/home.json';
+
+const team = (await getCollection('team')).sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+const paragraphs = about.text.split(/\n\s*\n/);
+---
+<Layout title={about.title} description={about.intro}>
+  <PageHero title={about.title} intro={about.intro} />
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        {paragraphs.map((p) => <p class="lead-sm">{p}</p>)}
+        <ul class="checklist">
+          {home.aboutPoints.map((p) => <li><span><Icon name="check" size={16} /></span>{p}</li>)}
+        </ul>
+      </div>
+      <img class="split-img" src={about.image} alt="Ordinacija DentalCare" loading="lazy" />
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Tim</span>
+        <h2>{about.teamTitle}</h2>
+      </div>
+      <div class="team">
+        {team.map((m) => (
+          <article class="member">
+            {m.data.photo && <img src={m.data.photo} alt={m.data.name} loading="lazy" />}
+            <div class="member-body">
+              <h3>{m.data.name}</h3>
+              <p class="role">{m.data.role}</p>
+              {m.data.bio && <p class="muted">{m.data.bio}</p>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-wrap plain">
+    <div class="container stats">
+      {home.stats.map((s) => <div class="stat"><strong>{s.value}</strong><span>{s.label}</span></div>)}
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>

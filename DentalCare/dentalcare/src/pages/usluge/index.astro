@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import home from '../../data/home.json';
+
+const services = (await getCollection('services')).sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+---
+<Layout title="Usluge" description={home.servicesText}>
+  <PageHero title="Usluge" intro={home.servicesText} />
+  <section class="section">
+    <div class="container grid-cards">
+      {services.map((s) => <ServiceCard service={s} />)}
+    </div>
+  </section>
+  <CtaBand />
+</Layout>

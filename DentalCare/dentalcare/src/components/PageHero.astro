@@ -1,0 +1,19 @@
+---
+interface Props {
+  title: string;
+  intro?: string | null;
+  crumb?: { href: string; label: string };
+}
+const { title, intro, crumb } = Astro.props;
+---
+<section class="page-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Putanja">
+      <a href="/">Početna</a>
+      {crumb && <><span>/</span><a href={crumb.href}>{crumb.label}</a></>}
+      <span>/</span><span aria-current="page">{title}</span>
+    </nav>
+    <h1>{title}</h1>
+    {intro && <p class="lead">{intro}</p>}
+  </div>
+</section>

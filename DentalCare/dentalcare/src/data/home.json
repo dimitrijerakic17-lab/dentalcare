@@ -1,0 +1,32 @@
+{
+  "heroEyebrow": "Stomatološka ordinacija u Jagodini",
+  "heroTitle": "Zdrav osmeh počinje ovde",
+  "heroText": "Brinemo o vašim zubima uz savremenu opremu, bezbolne tretmane i puno strpljenja – za odrasle i za najmlađe.",
+  "heroImage": "/uploads/hero.svg",
+  "heroBadge": "Preko 15 godina iskustva",
+  "stats": [
+    { "value": "15+", "label": "godina iskustva" },
+    { "value": "8.000+", "label": "zadovoljnih pacijenata" },
+    { "value": "8", "label": "oblasti stomatologije" },
+    { "value": "4.9", "label": "prosečna ocena pacijenata" }
+  ],
+  "servicesTitle": "Sve za vaš osmeh na jednom mestu",
+  "servicesText": "Od redovnog pregleda do implanata – planiramo terapiju zajedno sa vama i objašnjavamo svaki korak.",
+  "aboutTitle": "Ordinacija u kojoj se osećate sigurno",
+  "aboutText": "DentalCare je porodična stomatološka ordinacija u centru Jagodine. Naš tim čine iskusni stomatolozi i specijalisti koji se stalno usavršavaju.\n\nKoristimo digitalni rendgen, savremene materijale i stroge protokole sterilizacije, kako bi svaki tretman bio bezbedan i što prijatniji.",
+  "aboutImage": "/uploads/ordinacija.svg",
+  "aboutPoints": [
+    "Bezbolni tretmani uz savremenu anesteziju",
+    "Digitalni rendgen sa minimalnim zračenjem",
+    "Jasan plan terapije i cena pre početka",
+    "Mogućnost plaćanja na rate"
+  ],
+  "testimonialsTitle": "Šta kažu naši pacijenti",
+  "testimonials": [
+    { "name": "Marija P.", "text": "Najzad stomatolog kod koga se ne plašim da odem. Sve je objašnjeno, a tretman potpuno bezbolan." },
+    { "name": "Nikola S.", "text": "Uradio sam implant i krunice. Profesionalno, na vreme i bez skrivenih troškova. Preporuka!" },
+    { "name": "Jelena M.", "text": "Moja ćerka sada voli da ide kod zubara. Hvala timu na strpljenju i toplini." }
+  ],
+  "ctaTitle": "Zakažite pregled već danas",
+  "ctaText": "Pozovite nas ili pošaljite poruku – javićemo vam se sa prvim slobodnim terminom."
+}

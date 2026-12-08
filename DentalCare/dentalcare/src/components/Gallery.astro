@@ -1,0 +1,41 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  images: { image: string; caption?: string | null }[];
+}
+const { images } = Astro.props;
+---
+<div class="gallery">
+  {images.map((img) => (
+    <button type="button" class="gallery-item" data-src={img.image} data-caption={img.caption ?? ''}>
+      <img src={img.image} alt={img.caption ?? 'Fotografija iz ordinacije'} loading="lazy" />
+      {img.caption && <span class="gallery-caption">{img.caption}</span>}
+    </button>
+  ))}
+</div>
+
+<dialog class="lightbox" aria-label="Uvećana fotografija">
+  <button type="button" class="lightbox-close" aria-label="Zatvori"><Icon name="close" /></button>
+  <img src="" alt="" />
+  <p class="lightbox-caption"></p>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.lightbox');
+  const img = dialog?.querySelector('img');
+  const cap = dialog?.querySelector('.lightbox-caption');
+  document.querySelectorAll<HTMLButtonElement>('.gallery-item').forEach((item) => {
+    item.addEventListener('click', () => {
+      if (!dialog || !img || !cap) return;
+      img.src = item.dataset.src ?? '';
+      img.alt = item.dataset.caption ?? '';
+      cap.textContent = item.dataset.caption ?? '';
+      dialog.showModal();
+    });
+  });
+  dialog?.querySelector('.lightbox-close')?.addEventListener('click', () => dialog.close());
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+</script>
